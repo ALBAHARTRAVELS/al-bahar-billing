@@ -1449,7 +1449,7 @@ async function saveInvoice(){
 
     document
         .querySelectorAll("#itemsBody tr")
-        .forEach(row=>{
+        .forEach(row => {
 
             const name =
                 row.querySelector(".itemName").value.trim();
@@ -1467,128 +1467,159 @@ async function saveInvoice(){
             if(name){
 
                 items.push({
-                    name,
-                    qty,
-                    rate,
-                    amount:qty * rate
+                    name: name,
+                    qty: qty,
+                    rate: rate,
+                    amount: qty * rate
                 });
-
             }
-
         });
 
+    if(items.length === 0){
 
-    const total =
-        items.reduce(
-            (sum,item)=>sum + item.amount,
-            0
-        );
+        alert("Please add at least one item.");
+        return;
+    }
 
-    const paid =
+    calculateTotal();
+
+    const invoiceNo =
+        document.getElementById("invoiceNo").value;
+
+    const invoiceDate =
+        document.getElementById("invoiceDate").value;
+
+    const dueDate =
+        document.getElementById("dueDate").value;
+
+    const supplyType =
+        document.getElementById("supplyType").value;
+
+    const gstRate =
+        Number(
+            document.getElementById("gstRate").value
+        ) || 0;
+
+    const serviceCharge =
+        Number(
+            document.getElementById("serviceCharge").value
+        ) || 0;
+
+    const taxableValue =
+        Number(
+            document.getElementById("taxableValue").value
+        ) || 0;
+
+    const cgstAmount =
+        Number(
+            document.getElementById("cgstAmount").value
+        ) || 0;
+
+    const sgstAmount =
+        Number(
+            document.getElementById("sgstAmount").value
+        ) || 0;
+
+    const igstAmount =
+        Number(
+            document.getElementById("igstAmount").value
+        ) || 0;
+
+    const paymentStatus =
+        document.getElementById("paymentStatus").value;
+
+    const paidAmount =
         Number(
             document.getElementById("paidAmount").value
         ) || 0;
 
+    const grandTotal =
+        taxableValue +
+        cgstAmount +
+        sgstAmount +
+        igstAmount;
 
-    const invoice = {
+    const balance =
+        Math.max(
+            0,
+            grandTotal - paidAmount
+        );
 
-        invoice_no:
-            document.getElementById("invoiceNo").value.trim(),
+    const customerName =
+        document.getElementById("customerName").value.trim();
 
-        customer:{
-            name:
-                document.getElementById("customerName").value.trim(),
+    const customerPhone =
+        document.getElementById("customerPhone").value.trim();
 
-            phone:
-                document.getElementById("customerPhone").value.trim(),
-
-            email:
-                document.getElementById("customerEmail").value.trim(),
-
-            address:
-                document.getElementById("customerAddress").value.trim()
-        },
-
-        invoice_date:
-            document.getElementById("invoiceDate").value,
-
-        due_date:
-            document.getElementById("dueDate").value,
-
-        status:
-            document.getElementById("paymentStatus").value,
-
-        summary:{
-            total:total
-        },
-
-        total:total,
-
-        paid:paid,
-
-        items:items
-
-    };
-
-
-    if(!invoice.invoice_no){
-
-        alert("Please enter invoice number.");
-
-        return;
-
-    }
-
-
-    if(!invoice.customer.name){
+    if(!customerName){
 
         alert("Please enter customer name.");
-
         return;
-
     }
 
+    const invoiceData = {
 
-    if(items.length === 0){
+        invoice_no: invoiceNo,
 
-        alert("Please add at least one service.");
+        invoice_date: invoiceDate,
 
-        return;
+        due_date: dueDate,
 
-    }
+        customer_name: customerName,
 
+        customer_phone: customerPhone,
+
+        items: items,
+
+        supply_type: supplyType,
+
+        gst_rate: gstRate,
+
+        service_charge: serviceCharge,
+
+        taxable_value: taxableValue,
+
+        cgst_amount: cgstAmount,
+
+        sgst_amount: sgstAmount,
+
+        igst_amount: igstAmount,
+
+        grand_total: grandTotal,
+
+        payment_status: paymentStatus,
+
+        paid_amount: paidAmount,
+
+        balance_amount: balance
+    };
 
     try{
 
         const response =
-            await fetch("/api/invoices",{
+            await fetch("/api/invoices", {
 
-                method:"POST",
+                method: "POST",
 
-                headers:{
-                    "Content-Type":"application/json"
+                headers: {
+                    "Content-Type": "application/json"
                 },
 
-                body:JSON.stringify(invoice)
-
+                body: JSON.stringify(invoiceData)
             });
-
 
         const data =
             await response.json();
 
-
         if(!response.ok){
 
             alert(
-                data.error ||
-                "Unable to save invoice."
+                data.message ||
+                "Failed to save invoice."
             );
 
             return;
-
         }
-
 
         alert("Invoice saved successfully.");
 
@@ -1600,21 +1631,19 @@ async function saveInvoice(){
 
         loadInvoices();
 
+    }catch(error){
+
+        console.error(error);
+
+        alert("Server connection error.");
     }
-    catch(e){
-
-        alert(
-            "Server connection error."
-        );
-
-    }
-
 }
 
 
 function resetInvoiceForm(){
 
-    document.getElementById("invoiceNo").value = "";
+    document.getElementById("invoiceNo").value =
+        "ABT/INV/26-27-0001";
 
     document.getElementById("invoiceDate").value =
         new Date().toISOString().split("T")[0];
@@ -1622,80 +1651,24 @@ function resetInvoiceForm(){
     document.getElementById("dueDate").value = "";
 
     document.getElementById("customerName").value = "";
-
     document.getElementById("customerPhone").value = "";
-
     document.getElementById("customerEmail").value = "";
 
-    document.getElementById("customerAddress").value = "";
+    document.getElementById("supplyType").value = "intra";
+    document.getElementById("gstRate").value = "18";
 
-    document.getElementById("paidAmount").value = 0;
+    document.getElementById("serviceCharge").value = "0";
+    document.getElementById("taxableValue").value = "0";
+    document.getElementById("cgstAmount").value = "0";
+    document.getElementById("sgstAmount").value = "0";
+    document.getElementById("igstAmount").value = "0";
 
-    document.getElementById("paymentStatus").value =
-        "Unpaid";
+    document.getElementById("paymentStatus").value = "Unpaid";
+    document.getElementById("paidAmount").value = "0";
 
-    document.getElementById("itemsBody").innerHTML = `
+    document.getElementById("itemsBody").innerHTML = "";
 
-        <tr>
-
-            <td>
-                <input
-                    type="text"
-                    class="itemName"
-                    placeholder="e.g. Air Ticket"
-                >
-            </td>
-
-            <td>
-                <input
-                    type="number"
-                    class="itemQty"
-                    value="1"
-                    min="1"
-                    oninput="calculateTotal()"
-                >
-            </td>
-
-            <td>
-                <input
-                    type="number"
-                    class="itemRate"
-                    value="0"
-                    min="0"
-                    oninput="calculateTotal()"
-                >
-            </td>
-
-            <td>
-                <span class="itemAmount">
-                    ₹0
-                </span>
-            </td>
-
-            <td>
-                <button
-                    class="btn-danger"
-                    onclick="removeItem(this)"
-                >
-                    X
-                </button>
-            </td>
-
-        </tr>
-
-    `;
+    addItem();
 
     calculateTotal();
-
 }
-
-
-document.getElementById("invoiceDate").value =
-    new Date().toISOString().split("T")[0];
-
-checkLogin();
-
-</script>
-
-</body>
-</html>
