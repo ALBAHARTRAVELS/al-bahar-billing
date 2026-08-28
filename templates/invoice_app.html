@@ -1355,15 +1355,13 @@ function calculateTotal(){
         .querySelectorAll("#itemsBody tr")
         .forEach(row => {
 
-            const qty =
-                Number(
-                    row.querySelector(".itemQty").value
-                ) || 0;
+            const qty = Number(
+                row.querySelector(".itemQty").value
+            ) || 0;
 
-            const rate =
-                Number(
-                    row.querySelector(".itemRate").value
-                ) || 0;
+            const rate = Number(
+                row.querySelector(".itemRate").value
+            ) || 0;
 
             const amount = qty * rate;
 
@@ -1371,44 +1369,51 @@ function calculateTotal(){
                 rupee(amount);
 
             total += amount;
+
         });
 
-    const serviceCharge =
-        Number(
-            document.getElementById("serviceCharge").value
-        ) || 0;
 
-    const taxableValue =
-        total + serviceCharge;
+    const serviceCharge = Number(
+        document.getElementById("serviceCharge").value
+    ) || 0;
+
+
+    const taxableValue = total + serviceCharge;
+
 
     document.getElementById("taxableValue").value =
         taxableValue.toFixed(2);
 
-    const gstRate =
-        Number(
-            document.getElementById("gstRate").value
-        ) || 0;
+
+    const gstRate = Number(
+        document.getElementById("gstRate").value
+    ) || 0;
+
 
     const supplyType =
         document.getElementById("supplyType").value;
+
 
     let cgst = 0;
     let sgst = 0;
     let igst = 0;
 
-    if (supplyType === "intra") {
+
+    if(supplyType === "intra"){
 
         cgst =
-            taxableValue * gstRate / 100 / 2;
+            taxableValue * (gstRate / 2) / 100;
 
         sgst =
-            taxableValue * gstRate / 100 / 2;
+            taxableValue * (gstRate / 2) / 100;
 
     } else {
 
         igst =
             taxableValue * gstRate / 100;
+
     }
+
 
     document.getElementById("cgstAmount").value =
         cgst.toFixed(2);
@@ -1419,28 +1424,27 @@ function calculateTotal(){
     document.getElementById("igstAmount").value =
         igst.toFixed(2);
 
+
     const grandTotal =
-        taxableValue +
-        cgst +
-        sgst +
-        igst;
+        taxableValue + cgst + sgst + igst;
+
 
     document.getElementById("grandTotal").textContent =
         rupee(grandTotal);
 
-    const paid =
-        Number(
-            document.getElementById("paidAmount").value
-        ) || 0;
+
+    const paid = Number(
+        document.getElementById("paidAmount").value
+    ) || 0;
+
 
     const balance =
-        Math.max(
-            0,
-            grandTotal - paid
-        );
+        Math.max(0, grandTotal - paid);
+
 
     document.getElementById("balanceAmount").textContent =
         rupee(balance);
+
 }
 
 async function saveInvoice(){
