@@ -566,10 +566,12 @@ th{
 
                             <label>Invoice Number</label>
 
-                            <input
-                                type="text"
-                                id="invoiceNo"
-                                placeholder="e.g. ABT-001"
+<input
+    type="text"
+    id="invoiceNo"
+    value="ABT/INV/26-27-0001"
+    readonly
+>
                             >
 
                         </div>
@@ -597,8 +599,78 @@ th{
                             >
 
                         </div>
+<div class="form-group">
+    <label>Type of Supply</label>
+    <select id="supplyType">
+        <option value="intra">Intra-State (CGST + SGST)</option>
+        <option value="inter">Inter-State (IGST)</option>
+    </select>
+</div>
 
+<div class="form-group">
+    <label>GST Rate (%)</label>
+    <select id="gstRate">
+        <option value="0">0%</option>
+        <option value="5">5%</option>
+        <option value="12">12%</option>
+        <option value="18" selected>18%</option>
+        <option value="28">28%</option>
+    </select>
+</div>
+<div class="form-group">
+    <label>Service Charge</label>
+    <input
+        type="number"
+        id="serviceCharge"
+        value="0"
+        min="0"
+        step="0.01"
+        placeholder="Enter service charge"
+    >
+</div>
+                        <div class="form-group">
+    <label>Taxable Value</label>
+    <input
+        type="number"
+        id="taxableValue"
+        value="0"
+        min="0"
+        step="0.01"
+        readonly
+    >
+</div>
+                        <div class="form-group">
+    <label>CGST Amount</label>
+    <input
+        type="number"
+        id="cgstAmount"
+        value="0"
+        step="0.01"
+        readonly
+    >
+</div>
 
+<div class="form-group">
+    <label>SGST Amount</label>
+    <input
+        type="number"
+        id="sgstAmount"
+        value="0"
+        step="0.01"
+        readonly
+    >
+</div>
+
+<div class="form-group">
+    <label>IGST Amount</label>
+    <input
+        type="number"
+        id="igstAmount"
+        value="0"
+        step="0.01"
+        readonly
+    >
+</div>
                         <div class="form-group">
 
                             <label>Payment Status</label>
@@ -1281,7 +1353,7 @@ function calculateTotal(){
 
     document
         .querySelectorAll("#itemsBody tr")
-        .forEach(row=>{
+        .forEach(row => {
 
             const qty =
                 Number(
@@ -1293,16 +1365,68 @@ function calculateTotal(){
                     row.querySelector(".itemRate").value
                 ) || 0;
 
-            const amount =
-                qty * rate;
+            const amount = qty * rate;
 
             row.querySelector(".itemAmount").textContent =
                 rupee(amount);
 
             total += amount;
-
         });
 
+    const serviceCharge =
+        Number(
+            document.getElementById("serviceCharge").value
+        ) || 0;
+
+    const taxableValue =
+        total + serviceCharge;
+
+    document.getElementById("taxableValue").value =
+        taxableValue.toFixed(2);
+
+    const gstRate =
+        Number(
+            document.getElementById("gstRate").value
+        ) || 0;
+
+    const supplyType =
+        document.getElementById("supplyType").value;
+
+    let cgst = 0;
+    let sgst = 0;
+    let igst = 0;
+
+    if (supplyType === "intra") {
+
+        cgst =
+            taxableValue * gstRate / 100 / 2;
+
+        sgst =
+            taxableValue * gstRate / 100 / 2;
+
+    } else {
+
+        igst =
+            taxableValue * gstRate / 100;
+    }
+
+    document.getElementById("cgstAmount").value =
+        cgst.toFixed(2);
+
+    document.getElementById("sgstAmount").value =
+        sgst.toFixed(2);
+
+    document.getElementById("igstAmount").value =
+        igst.toFixed(2);
+
+    const grandTotal =
+        taxableValue +
+        cgst +
+        sgst +
+        igst;
+
+    document.getElementById("grandTotal").textContent =
+        rupee(grandTotal);
 
     const paid =
         Number(
@@ -1310,16 +1434,14 @@ function calculateTotal(){
         ) || 0;
 
     const balance =
-        Math.max(0,total - paid);
-
-    document.getElementById("grandTotal").textContent =
-        rupee(total);
+        Math.max(
+            0,
+            grandTotal - paid
+        );
 
     document.getElementById("balanceAmount").textContent =
         rupee(balance);
-
 }
-
 
 async function saveInvoice(){
 
