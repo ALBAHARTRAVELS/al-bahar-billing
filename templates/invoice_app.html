@@ -1,66 +1,1579 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>AL BAHAR Billing & Invoice Management</title>
-    <style>
-        body {
-            margin: 0;
-            font-family: Arial, sans-serif;
-            background: #f5f5f5;
-            color: #111;
-        }
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-        .container {
-            max-width: 900px;
-            margin: 60px auto;
-            background: white;
-            padding: 40px;
-            border: 1px solid #ddd;
-        }
+<title>AL BAHAR Billing & Invoice Management</title>
 
-        h1 {
-            margin-top: 0;
-        }
+<style>
+*{
+    box-sizing:border-box;
+    margin:0;
+    padding:0;
+}
 
-        .header {
-            border-bottom: 2px solid #000;
-            padding-bottom: 20px;
-            margin-bottom: 30px;
-        }
+body{
+    font-family:Arial,Helvetica,sans-serif;
+    background:#f4f6f8;
+    color:#1f2937;
+}
 
-        .box {
-            border: 1px solid #ccc;
-            padding: 20px;
-            margin-top: 20px;
-        }
+/* LOGIN */
 
-        button {
-            background: #111;
-            color: white;
-            border: none;
-            padding: 12px 20px;
-            cursor: pointer;
-        }
-    </style>
+#loginPage{
+    min-height:100vh;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    padding:20px;
+}
+
+.login-box{
+    width:100%;
+    max-width:420px;
+    background:#fff;
+    border:1px solid #d1d5db;
+    padding:40px;
+}
+
+.login-logo{
+    text-align:center;
+    margin-bottom:30px;
+}
+
+.login-logo h1{
+    font-size:24px;
+    margin-bottom:8px;
+}
+
+.login-logo p{
+    color:#6b7280;
+    font-size:14px;
+}
+
+.form-group{
+    margin-bottom:18px;
+}
+
+label{
+    display:block;
+    font-size:13px;
+    font-weight:bold;
+    margin-bottom:7px;
+}
+
+input,
+select,
+textarea{
+    width:100%;
+    padding:11px 12px;
+    border:1px solid #cbd5e1;
+    font-size:14px;
+    outline:none;
+    background:#fff;
+}
+
+input:focus,
+select:focus,
+textarea:focus{
+    border-color:#111827;
+}
+
+button{
+    border:none;
+    cursor:pointer;
+    font-size:14px;
+}
+
+.btn{
+    padding:11px 18px;
+    background:#111827;
+    color:#fff;
+}
+
+.btn:hover{
+    background:#000;
+}
+
+.btn-full{
+    width:100%;
+}
+
+.btn-light{
+    background:#fff;
+    color:#111827;
+    border:1px solid #cbd5e1;
+}
+
+.btn-danger{
+    background:#b91c1c;
+    color:#fff;
+}
+
+.error{
+    margin-top:15px;
+    color:#b91c1c;
+    font-size:13px;
+}
+
+/* APP */
+
+#appPage{
+    display:none;
+}
+
+.topbar{
+    height:65px;
+    background:#111827;
+    color:#fff;
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    padding:0 25px;
+}
+
+.brand{
+    font-size:18px;
+    font-weight:bold;
+}
+
+.brand span{
+    display:block;
+    font-size:11px;
+    font-weight:normal;
+    color:#d1d5db;
+    margin-top:3px;
+}
+
+.top-user{
+    display:flex;
+    align-items:center;
+    gap:15px;
+    font-size:14px;
+}
+
+.app-layout{
+    display:flex;
+    min-height:calc(100vh - 65px);
+}
+
+.sidebar{
+    width:230px;
+    background:#fff;
+    border-right:1px solid #d1d5db;
+    padding:20px 12px;
+}
+
+.menu-title{
+    font-size:11px;
+    color:#6b7280;
+    margin:12px 10px;
+    font-weight:bold;
+}
+
+.menu-btn{
+    width:100%;
+    text-align:left;
+    background:#fff;
+    color:#374151;
+    padding:12px;
+    margin-bottom:5px;
+}
+
+.menu-btn:hover,
+.menu-btn.active{
+    background:#f3f4f6;
+    color:#000;
+    font-weight:bold;
+}
+
+.main{
+    flex:1;
+    padding:30px;
+    overflow:auto;
+}
+
+.page{
+    display:none;
+}
+
+.page.active{
+    display:block;
+}
+
+.page-header{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    margin-bottom:25px;
+}
+
+.page-header h2{
+    font-size:24px;
+}
+
+.page-header p{
+    color:#6b7280;
+    font-size:14px;
+    margin-top:5px;
+}
+
+/* DASHBOARD */
+
+.cards{
+    display:grid;
+    grid-template-columns:repeat(4,1fr);
+    gap:18px;
+    margin-bottom:30px;
+}
+
+.card{
+    background:#fff;
+    border:1px solid #d1d5db;
+    padding:20px;
+}
+
+.card-title{
+    font-size:12px;
+    color:#6b7280;
+    margin-bottom:10px;
+}
+
+.card-value{
+    font-size:25px;
+    font-weight:bold;
+}
+
+.section-box{
+    background:#fff;
+    border:1px solid #d1d5db;
+    padding:20px;
+}
+
+.section-box h3{
+    margin-bottom:18px;
+}
+
+/* TABLE */
+
+.table-wrap{
+    overflow-x:auto;
+}
+
+table{
+    width:100%;
+    border-collapse:collapse;
+    background:#fff;
+}
+
+th,
+td{
+    padding:13px;
+    border-bottom:1px solid #e5e7eb;
+    text-align:left;
+    font-size:13px;
+}
+
+th{
+    background:#f9fafb;
+    font-size:12px;
+}
+
+.status{
+    display:inline-block;
+    padding:5px 8px;
+    font-size:11px;
+    border:1px solid #d1d5db;
+}
+
+/* FORM */
+
+.invoice-form{
+    background:#fff;
+    border:1px solid #d1d5db;
+    padding:25px;
+}
+
+.form-grid{
+    display:grid;
+    grid-template-columns:repeat(2,1fr);
+    gap:18px;
+}
+
+.form-grid-3{
+    display:grid;
+    grid-template-columns:2fr 1fr 1fr;
+    gap:10px;
+}
+
+.section-title{
+    font-size:17px;
+    margin:25px 0 15px;
+    padding-bottom:10px;
+    border-bottom:1px solid #e5e7eb;
+}
+
+.items-table input{
+    min-width:100px;
+}
+
+.summary{
+    margin-top:25px;
+    max-width:400px;
+    margin-left:auto;
+}
+
+.summary-row{
+    display:flex;
+    justify-content:space-between;
+    padding:10px 0;
+    border-bottom:1px solid #e5e7eb;
+}
+
+.summary-row.total{
+    font-size:18px;
+    font-weight:bold;
+    border-bottom:2px solid #111827;
+}
+
+.actions{
+    display:flex;
+    gap:10px;
+    margin-top:25px;
+}
+
+.empty{
+    text-align:center;
+    padding:30px;
+    color:#6b7280;
+}
+
+@media(max-width:900px){
+
+    .sidebar{
+        width:180px;
+    }
+
+    .cards{
+        grid-template-columns:repeat(2,1fr);
+    }
+
+}
+
+@media(max-width:650px){
+
+    .topbar{
+        padding:0 15px;
+    }
+
+    .sidebar{
+        display:none;
+    }
+
+    .main{
+        padding:18px;
+    }
+
+    .cards,
+    .form-grid{
+        grid-template-columns:1fr;
+    }
+
+}
+</style>
 </head>
 
 <body>
 
-<div class="container">
+<!-- LOGIN PAGE -->
 
-    <div class="header">
-        <h1>AL BAHAR TOURS & TRAVELS PVT. LTD.</h1>
-        <p>Billing & Invoice Management Software</p>
-    </div>
+<div id="loginPage">
 
-    <div class="box">
-        <h2>Welcome</h2>
-        <p>Billing system is successfully running.</p>
+    <div class="login-box">
+
+        <div class="login-logo">
+            <h1>AL BAHAR TOURS & TRAVELS PVT. LTD.</h1>
+            <p>Billing & Invoice Management Software</p>
+        </div>
+
+        <div class="form-group">
+            <label>Username</label>
+            <input type="text" id="username" placeholder="Enter username">
+        </div>
+
+        <div class="form-group">
+            <label>Password</label>
+            <input type="password" id="password" placeholder="Enter password">
+        </div>
+
+        <button class="btn btn-full" onclick="login()">
+            Login
+        </button>
+
+        <div class="error" id="loginError"></div>
+
     </div>
 
 </div>
+
+
+<!-- MAIN APP -->
+
+<div id="appPage">
+
+    <div class="topbar">
+
+        <div class="brand">
+            AL BAHAR TOURS & TRAVELS PVT. LTD.
+            <span>Billing & Invoice Management Software</span>
+        </div>
+
+        <div class="top-user">
+            <span id="userName">Admin</span>
+
+            <button class="btn btn-light" onclick="logout()">
+                Logout
+            </button>
+        </div>
+
+    </div>
+
+
+    <div class="app-layout">
+
+        <aside class="sidebar">
+
+            <div class="menu-title">
+                MAIN MENU
+            </div>
+
+            <button class="menu-btn active" onclick="showPage('dashboard',this)">
+                Dashboard
+            </button>
+
+            <button class="menu-btn" onclick="showPage('createInvoice',this)">
+                Create Invoice
+            </button>
+
+            <button class="menu-btn" onclick="showPage('invoices',this)">
+                All Invoices
+            </button>
+
+        </aside>
+
+
+        <main class="main">
+
+            <!-- DASHBOARD -->
+
+            <section id="dashboard" class="page active">
+
+                <div class="page-header">
+                    <div>
+                        <h2>Dashboard</h2>
+                        <p>Billing & Invoice Overview</p>
+                    </div>
+
+                    <button class="btn" onclick="showPage('createInvoice')">
+                        + Create Invoice
+                    </button>
+                </div>
+
+
+                <div class="cards">
+
+                    <div class="card">
+                        <div class="card-title">TOTAL INVOICES</div>
+                        <div class="card-value" id="totalInvoices">0</div>
+                    </div>
+
+                    <div class="card">
+                        <div class="card-title">TOTAL AMOUNT</div>
+                        <div class="card-value" id="totalAmount">₹0</div>
+                    </div>
+
+                    <div class="card">
+                        <div class="card-title">TOTAL PAID</div>
+                        <div class="card-value" id="totalPaid">₹0</div>
+                    </div>
+
+                    <div class="card">
+                        <div class="card-title">TOTAL BALANCE</div>
+                        <div class="card-value" id="totalBalance">₹0</div>
+                    </div>
+
+                </div>
+
+
+                <div class="section-box">
+
+                    <h3>Recent Invoices</h3>
+
+                    <div class="table-wrap">
+
+                        <table>
+
+                            <thead>
+                                <tr>
+                                    <th>Invoice No.</th>
+                                    <th>Customer</th>
+                                    <th>Date</th>
+                                    <th>Total</th>
+                                    <th>Paid</th>
+                                    <th>Balance</th>
+                                    <th>Status</th>
+                                </tr>
+                            </thead>
+
+                            <tbody id="recentInvoices">
+                                <tr>
+                                    <td colspan="7" class="empty">
+                                        No invoices found
+                                    </td>
+                                </tr>
+                            </tbody>
+
+                        </table>
+
+                    </div>
+
+                </div>
+
+            </section>
+
+
+
+            <!-- CREATE INVOICE -->
+
+            <section id="createInvoice" class="page">
+
+                <div class="page-header">
+
+                    <div>
+                        <h2>Create Invoice</h2>
+                        <p>Create a new customer invoice</p>
+                    </div>
+
+                </div>
+
+
+                <div class="invoice-form">
+
+                    <div class="form-grid">
+
+                        <div class="form-group">
+
+                            <label>Invoice Number</label>
+
+                            <input
+                                type="text"
+                                id="invoiceNo"
+                                placeholder="e.g. ABT-001"
+                            >
+
+                        </div>
+
+
+                        <div class="form-group">
+
+                            <label>Invoice Date</label>
+
+                            <input
+                                type="date"
+                                id="invoiceDate"
+                            >
+
+                        </div>
+
+
+                        <div class="form-group">
+
+                            <label>Due Date</label>
+
+                            <input
+                                type="date"
+                                id="dueDate"
+                            >
+
+                        </div>
+
+
+                        <div class="form-group">
+
+                            <label>Payment Status</label>
+
+                            <select id="paymentStatus">
+
+                                <option value="Unpaid">
+                                    Unpaid
+                                </option>
+
+                                <option value="Partially Paid">
+                                    Partially Paid
+                                </option>
+
+                                <option value="Paid">
+                                    Paid
+                                </option>
+
+                            </select>
+
+                        </div>
+
+                    </div>
+
+
+                    <div class="section-title">
+                        Customer Details
+                    </div>
+
+
+                    <div class="form-grid">
+
+                        <div class="form-group">
+
+                            <label>Customer Name</label>
+
+                            <input
+                                type="text"
+                                id="customerName"
+                                placeholder="Customer name"
+                            >
+
+                        </div>
+
+
+                        <div class="form-group">
+
+                            <label>Mobile Number</label>
+
+                            <input
+                                type="text"
+                                id="customerPhone"
+                                placeholder="Mobile number"
+                            >
+
+                        </div>
+
+
+                        <div class="form-group">
+
+                            <label>Email</label>
+
+                            <input
+                                type="email"
+                                id="customerEmail"
+                                placeholder="Email address"
+                            >
+
+                        </div>
+
+
+                        <div class="form-group">
+
+                            <label>Address</label>
+
+                            <input
+                                type="text"
+                                id="customerAddress"
+                                placeholder="Customer address"
+                            >
+
+                        </div>
+
+                    </div>
+
+
+                    <div class="section-title">
+                        Services / Items
+                    </div>
+
+
+                    <div class="table-wrap">
+
+                        <table class="items-table">
+
+                            <thead>
+
+                                <tr>
+                                    <th>Service / Description</th>
+                                    <th>Qty</th>
+                                    <th>Rate</th>
+                                    <th>Amount</th>
+                                    <th></th>
+                                </tr>
+
+                            </thead>
+
+                            <tbody id="itemsBody">
+
+                                <tr>
+
+                                    <td>
+                                        <input
+                                            type="text"
+                                            class="itemName"
+                                            placeholder="e.g. Air Ticket"
+                                        >
+                                    </td>
+
+                                    <td>
+                                        <input
+                                            type="number"
+                                            class="itemQty"
+                                            value="1"
+                                            min="1"
+                                            oninput="calculateTotal()"
+                                        >
+                                    </td>
+
+                                    <td>
+                                        <input
+                                            type="number"
+                                            class="itemRate"
+                                            value="0"
+                                            min="0"
+                                            oninput="calculateTotal()"
+                                        >
+                                    </td>
+
+                                    <td>
+                                        <span class="itemAmount">
+                                            ₹0
+                                        </span>
+                                    </td>
+
+                                    <td>
+                                        <button
+                                            class="btn-danger"
+                                            onclick="removeItem(this)"
+                                        >
+                                            X
+                                        </button>
+                                    </td>
+
+                                </tr>
+
+                            </tbody>
+
+                        </table>
+
+                    </div>
+
+
+                    <div class="actions">
+
+                        <button class="btn btn-light" onclick="addItem()">
+                            + Add Service
+                        </button>
+
+                    </div>
+
+
+                    <div class="summary">
+
+                        <div class="summary-row">
+
+                            <span>Total Amount</span>
+
+                            <strong id="grandTotal">
+                                ₹0
+                            </strong>
+
+                        </div>
+
+
+                        <div class="summary-row">
+
+                            <span>Paid Amount</span>
+
+                            <input
+                                type="number"
+                                id="paidAmount"
+                                value="0"
+                                min="0"
+                                oninput="calculateTotal()"
+                                style="width:150px;"
+                            >
+
+                        </div>
+
+
+                        <div class="summary-row total">
+
+                            <span>Balance</span>
+
+                            <span id="balanceAmount">
+                                ₹0
+                            </span>
+
+                        </div>
+
+                    </div>
+
+
+                    <div class="actions">
+
+                        <button class="btn" onclick="saveInvoice()">
+                            Save Invoice
+                        </button>
+
+                        <button class="btn btn-light" onclick="resetInvoiceForm()">
+                            Clear Form
+                        </button>
+
+                    </div>
+
+                </div>
+
+            </section>
+
+
+
+            <!-- ALL INVOICES -->
+
+            <section id="invoices" class="page">
+
+                <div class="page-header">
+
+                    <div>
+                        <h2>All Invoices</h2>
+                        <p>View and manage all invoices</p>
+                    </div>
+
+                    <button class="btn" onclick="showPage('createInvoice')">
+                        + Create Invoice
+                    </button>
+
+                </div>
+
+
+                <div class="section-box">
+
+                    <div class="table-wrap">
+
+                        <table>
+
+                            <thead>
+
+                                <tr>
+                                    <th>Invoice No.</th>
+                                    <th>Customer</th>
+                                    <th>Phone</th>
+                                    <th>Invoice Date</th>
+                                    <th>Due Date</th>
+                                    <th>Total</th>
+                                    <th>Paid</th>
+                                    <th>Balance</th>
+                                    <th>Status</th>
+                                </tr>
+
+                            </thead>
+
+                            <tbody id="allInvoices">
+
+                                <tr>
+                                    <td colspan="9" class="empty">
+                                        Loading invoices...
+                                    </td>
+                                </tr>
+
+                            </tbody>
+
+                        </table>
+
+                    </div>
+
+                </div>
+
+            </section>
+
+        </main>
+
+    </div>
+
+</div>
+
+
+<script>
+
+const rupee = value => {
+
+    return "₹" + Number(value || 0).toLocaleString("en-IN",{
+        minimumFractionDigits:2,
+        maximumFractionDigits:2
+    });
+
+};
+
+
+function showPage(pageId,button){
+
+    document.querySelectorAll(".page").forEach(page=>{
+        page.classList.remove("active");
+    });
+
+    document.getElementById(pageId).classList.add("active");
+
+    document.querySelectorAll(".menu-btn").forEach(btn=>{
+        btn.classList.remove("active");
+    });
+
+    if(button){
+        button.classList.add("active");
+    }
+
+    if(pageId === "dashboard"){
+        loadDashboard();
+    }
+
+    if(pageId === "invoices"){
+        loadInvoices();
+    }
+
+}
+
+
+async function login(){
+
+    const username =
+        document.getElementById("username").value.trim();
+
+    const password =
+        document.getElementById("password").value;
+
+    const error =
+        document.getElementById("loginError");
+
+    error.textContent = "";
+
+    try{
+
+        const response =
+            await fetch("/login",{
+
+                method:"POST",
+
+                headers:{
+                    "Content-Type":"application/json"
+                },
+
+                body:JSON.stringify({
+                    username,
+                    password
+                })
+
+            });
+
+        const data = await response.json();
+
+        if(!response.ok){
+
+            error.textContent =
+                data.error || "Login failed";
+
+            return;
+        }
+
+        document.getElementById("loginPage").style.display =
+            "none";
+
+        document.getElementById("appPage").style.display =
+            "block";
+
+        document.getElementById("userName").textContent =
+            data.name || "Admin";
+
+        loadDashboard();
+
+    }
+    catch(e){
+
+        error.textContent =
+            "Unable to connect to server.";
+
+    }
+
+}
+
+
+async function logout(){
+
+    await fetch("/logout",{
+        method:"POST"
+    });
+
+    document.getElementById("appPage").style.display =
+        "none";
+
+    document.getElementById("loginPage").style.display =
+        "flex";
+
+}
+
+
+async function checkLogin(){
+
+    try{
+
+        const response =
+            await fetch("/api/me");
+
+        const data =
+            await response.json();
+
+        if(data.logged_in){
+
+            document.getElementById("loginPage").style.display =
+                "none";
+
+            document.getElementById("appPage").style.display =
+                "block";
+
+            document.getElementById("userName").textContent =
+                data.name || "Admin";
+
+            loadDashboard();
+
+        }
+
+    }
+    catch(e){
+
+        console.log("Not logged in");
+
+    }
+
+}
+
+
+async function loadDashboard(){
+
+    try{
+
+        const response =
+            await fetch("/api/dashboard");
+
+        if(!response.ok){
+            return;
+        }
+
+        const data =
+            await response.json();
+
+        document.getElementById("totalInvoices").textContent =
+            data.invoice_count || 0;
+
+        document.getElementById("totalAmount").textContent =
+            rupee(data.total);
+
+        document.getElementById("totalPaid").textContent =
+            rupee(data.paid);
+
+        document.getElementById("totalBalance").textContent =
+            rupee(data.balance);
+
+        const tbody =
+            document.getElementById("recentInvoices");
+
+        if(!data.recent || data.recent.length === 0){
+
+            tbody.innerHTML = `
+                <tr>
+                    <td colspan="7" class="empty">
+                        No invoices found
+                    </td>
+                </tr>
+            `;
+
+            return;
+        }
+
+        tbody.innerHTML =
+            data.recent.map(invoice=>`
+
+                <tr>
+
+                    <td>${invoice.invoice_no || ""}</td>
+
+                    <td>${invoice.customer_name || ""}</td>
+
+                    <td>${invoice.invoice_date || ""}</td>
+
+                    <td>${rupee(invoice.total)}</td>
+
+                    <td>${rupee(invoice.paid)}</td>
+
+                    <td>${rupee(invoice.balance)}</td>
+
+                    <td>
+                        <span class="status">
+                            ${invoice.status || ""}
+                        </span>
+                    </td>
+
+                </tr>
+
+            `).join("");
+
+    }
+    catch(e){
+
+        console.log(e);
+
+    }
+
+}
+
+
+async function loadInvoices(){
+
+    try{
+
+        const response =
+            await fetch("/api/invoices");
+
+        const data =
+            await response.json();
+
+        const tbody =
+            document.getElementById("allInvoices");
+
+        if(!data || data.length === 0){
+
+            tbody.innerHTML = `
+                <tr>
+                    <td colspan="9" class="empty">
+                        No invoices found
+                    </td>
+                </tr>
+            `;
+
+            return;
+
+        }
+
+        tbody.innerHTML =
+            data.map(invoice=>`
+
+                <tr>
+
+                    <td>${invoice.invoice_no || ""}</td>
+
+                    <td>${invoice.customer_name || ""}</td>
+
+                    <td>${invoice.customer_phone || ""}</td>
+
+                    <td>${invoice.invoice_date || ""}</td>
+
+                    <td>${invoice.due_date || ""}</td>
+
+                    <td>${rupee(invoice.total)}</td>
+
+                    <td>${rupee(invoice.paid)}</td>
+
+                    <td>${rupee(invoice.balance)}</td>
+
+                    <td>
+                        <span class="status">
+                            ${invoice.status || ""}
+                        </span>
+                    </td>
+
+                </tr>
+
+            `).join("");
+
+    }
+    catch(e){
+
+        console.log(e);
+
+    }
+
+}
+
+
+function addItem(){
+
+    const tbody =
+        document.getElementById("itemsBody");
+
+    const row =
+        document.createElement("tr");
+
+    row.innerHTML = `
+
+        <td>
+            <input
+                type="text"
+                class="itemName"
+                placeholder="Service description"
+            >
+        </td>
+
+        <td>
+            <input
+                type="number"
+                class="itemQty"
+                value="1"
+                min="1"
+                oninput="calculateTotal()"
+            >
+        </td>
+
+        <td>
+            <input
+                type="number"
+                class="itemRate"
+                value="0"
+                min="0"
+                oninput="calculateTotal()"
+            >
+        </td>
+
+        <td>
+            <span class="itemAmount">
+                ₹0
+            </span>
+        </td>
+
+        <td>
+            <button
+                class="btn-danger"
+                onclick="removeItem(this)"
+            >
+                X
+            </button>
+        </td>
+
+    `;
+
+    tbody.appendChild(row);
+
+}
+
+
+function removeItem(button){
+
+    const rows =
+        document.querySelectorAll("#itemsBody tr");
+
+    if(rows.length === 1){
+
+        alert("At least one service is required.");
+
+        return;
+
+    }
+
+    button.closest("tr").remove();
+
+    calculateTotal();
+
+}
+
+
+function calculateTotal(){
+
+    let total = 0;
+
+    document
+        .querySelectorAll("#itemsBody tr")
+        .forEach(row=>{
+
+            const qty =
+                Number(
+                    row.querySelector(".itemQty").value
+                ) || 0;
+
+            const rate =
+                Number(
+                    row.querySelector(".itemRate").value
+                ) || 0;
+
+            const amount =
+                qty * rate;
+
+            row.querySelector(".itemAmount").textContent =
+                rupee(amount);
+
+            total += amount;
+
+        });
+
+
+    const paid =
+        Number(
+            document.getElementById("paidAmount").value
+        ) || 0;
+
+    const balance =
+        Math.max(0,total - paid);
+
+    document.getElementById("grandTotal").textContent =
+        rupee(total);
+
+    document.getElementById("balanceAmount").textContent =
+        rupee(balance);
+
+}
+
+
+async function saveInvoice(){
+
+    const items = [];
+
+    document
+        .querySelectorAll("#itemsBody tr")
+        .forEach(row=>{
+
+            const name =
+                row.querySelector(".itemName").value.trim();
+
+            const qty =
+                Number(
+                    row.querySelector(".itemQty").value
+                ) || 0;
+
+            const rate =
+                Number(
+                    row.querySelector(".itemRate").value
+                ) || 0;
+
+            if(name){
+
+                items.push({
+                    name,
+                    qty,
+                    rate,
+                    amount:qty * rate
+                });
+
+            }
+
+        });
+
+
+    const total =
+        items.reduce(
+            (sum,item)=>sum + item.amount,
+            0
+        );
+
+    const paid =
+        Number(
+            document.getElementById("paidAmount").value
+        ) || 0;
+
+
+    const invoice = {
+
+        invoice_no:
+            document.getElementById("invoiceNo").value.trim(),
+
+        customer:{
+            name:
+                document.getElementById("customerName").value.trim(),
+
+            phone:
+                document.getElementById("customerPhone").value.trim(),
+
+            email:
+                document.getElementById("customerEmail").value.trim(),
+
+            address:
+                document.getElementById("customerAddress").value.trim()
+        },
+
+        invoice_date:
+            document.getElementById("invoiceDate").value,
+
+        due_date:
+            document.getElementById("dueDate").value,
+
+        status:
+            document.getElementById("paymentStatus").value,
+
+        summary:{
+            total:total
+        },
+
+        total:total,
+
+        paid:paid,
+
+        items:items
+
+    };
+
+
+    if(!invoice.invoice_no){
+
+        alert("Please enter invoice number.");
+
+        return;
+
+    }
+
+
+    if(!invoice.customer.name){
+
+        alert("Please enter customer name.");
+
+        return;
+
+    }
+
+
+    if(items.length === 0){
+
+        alert("Please add at least one service.");
+
+        return;
+
+    }
+
+
+    try{
+
+        const response =
+            await fetch("/api/invoices",{
+
+                method:"POST",
+
+                headers:{
+                    "Content-Type":"application/json"
+                },
+
+                body:JSON.stringify(invoice)
+
+            });
+
+
+        const data =
+            await response.json();
+
+
+        if(!response.ok){
+
+            alert(
+                data.error ||
+                "Unable to save invoice."
+            );
+
+            return;
+
+        }
+
+
+        alert("Invoice saved successfully.");
+
+        resetInvoiceForm();
+
+        loadDashboard();
+
+        showPage("invoices");
+
+        loadInvoices();
+
+    }
+    catch(e){
+
+        alert(
+            "Server connection error."
+        );
+
+    }
+
+}
+
+
+function resetInvoiceForm(){
+
+    document.getElementById("invoiceNo").value = "";
+
+    document.getElementById("invoiceDate").value =
+        new Date().toISOString().split("T")[0];
+
+    document.getElementById("dueDate").value = "";
+
+    document.getElementById("customerName").value = "";
+
+    document.getElementById("customerPhone").value = "";
+
+    document.getElementById("customerEmail").value = "";
+
+    document.getElementById("customerAddress").value = "";
+
+    document.getElementById("paidAmount").value = 0;
+
+    document.getElementById("paymentStatus").value =
+        "Unpaid";
+
+    document.getElementById("itemsBody").innerHTML = `
+
+        <tr>
+
+            <td>
+                <input
+                    type="text"
+                    class="itemName"
+                    placeholder="e.g. Air Ticket"
+                >
+            </td>
+
+            <td>
+                <input
+                    type="number"
+                    class="itemQty"
+                    value="1"
+                    min="1"
+                    oninput="calculateTotal()"
+                >
+            </td>
+
+            <td>
+                <input
+                    type="number"
+                    class="itemRate"
+                    value="0"
+                    min="0"
+                    oninput="calculateTotal()"
+                >
+            </td>
+
+            <td>
+                <span class="itemAmount">
+                    ₹0
+                </span>
+            </td>
+
+            <td>
+                <button
+                    class="btn-danger"
+                    onclick="removeItem(this)"
+                >
+                    X
+                </button>
+            </td>
+
+        </tr>
+
+    `;
+
+    calculateTotal();
+
+}
+
+
+document.getElementById("invoiceDate").value =
+    new Date().toISOString().split("T")[0];
+
+checkLogin();
+
+</script>
 
 </body>
 </html>
